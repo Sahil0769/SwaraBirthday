@@ -1,4 +1,5 @@
 import { useState } from "react"
+import "./App.css"
 import BirthdayLuxury from "./BirthdayLuxury"
 
 export default function App() {

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useRef } from "react"
 
 const childhoodPhotos = [
   "/photos/child1.jpg",
@@ -60,9 +60,34 @@ function PolaroidGallery({ photos }) {
     </div>
   )
 }
+function FloatingHearts() {
+  return (
+    <>
+      {[...Array(25)].map((_, i) => (
+        <div
+          key={i}
+          style={{
+            position: "fixed",
+            left: `${Math.random() * 100}%`,
+            bottom: "-50px",
+            fontSize: `${15 + Math.random() * 20}px`,
+            animation: `float ${5 + Math.random() * 5}s linear infinite`,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        >
+          ❤️
+        </div>
+      ))}
+    </>
+  )
+}
 
 export default function BirthdayLuxury() {
   const [chapter, setChapter] = useState(0)
+  const audioRef = useRef(
+  new Audio("/music/romantic.mp3")
+)
 
   return (
     <div
@@ -75,8 +100,10 @@ export default function BirthdayLuxury() {
         textAlign: "center",
       }}
       >
+        <FloatingHearts />
+
           {chapter === 0 && (
-        <>
+        <div className="fadeIn">
           <h1
             style={{
               fontSize: "clamp(2rem, 8vw, 4rem)",
@@ -97,7 +124,13 @@ export default function BirthdayLuxury() {
           </p>
 
           <button
-            onClick={() => setChapter(1)}
+            onClick={() => {
+  audioRef.current.loop = true
+  audioRef.current.volume = 1
+  audioRef.current.play()
+
+  setChapter(1)
+}}
             style={{
               marginTop: "30px",
               padding: "15px 35px",
@@ -111,7 +144,7 @@ export default function BirthdayLuxury() {
           >
             Open Gift 🎁
           </button>
-        </>
+                </div>
       )}
 
       {chapter === 1 && (
@@ -207,25 +240,28 @@ export default function BirthdayLuxury() {
           </h1>
 
           <div
-            onClick={() => setChapter(5)}
-            style={{
-              marginTop: "40px",
-              width: "300px",
-              height: "200px",
-              background: "#f8e7c9",
-              borderRadius: "10px",
-              cursor: "pointer",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              color: "#111",
-              fontWeight: "bold",
-              fontSize: "1.4rem",
-              boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
-            }}
-          >
-            Click To Open 💌
-          </div>
+  onClick={() => setChapter(5)}
+  style={{
+    marginTop: "40px",
+    width: "320px",
+    height: "220px",
+    background: "linear-gradient(135deg,#fff0d6,#f7d7a8)",
+    borderRadius: "15px",
+    cursor: "pointer",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    color: "#111",
+    fontWeight: "bold",
+    fontSize: "2rem",
+    boxShadow: "0 15px 40px rgba(0,0,0,0.4)",
+    marginLeft: "auto",
+    marginRight: "auto",
+    transition: "0.3s",
+  }}
+>
+  💌 Open My Letter 💌
+</div>
         </>
       )}
 
